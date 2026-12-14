@@ -132,7 +132,7 @@ namespace NagarikBank.Services
         {
             DepositRequest depositRequest = new DepositRequest
             {
-                SenderId = "nagarik-bank",
+                SenderId = "nagrik-bank",
                 ReceiverId = username,
                 Amount = 100,
                 Reason = "welcome bonus"

@@ -132,7 +132,7 @@ namespace NagarikBank
 
             services.AddSwaggerGen(x =>
             {
-                x.SwaggerDoc("v1", new Microsoft.OpenApi.Models.OpenApiInfo { Title = "nagarik-bank API", Version = "v1" });
+                x.SwaggerDoc("v1", new Microsoft.OpenApi.Models.OpenApiInfo { Title = "nagrik-bank API", Version = "v1" });
 
                 string xmlPath = System.IO.Path.Combine(AppContext.BaseDirectory, $"{System.Reflection.Assembly.GetExecutingAssembly().GetName().Name}.xml");
                 x.IncludeXmlComments(xmlPath);
@@ -163,7 +163,7 @@ namespace NagarikBank
             app.UseSwagger();
             app.UseSwaggerUI(x =>
             {
-                x.SwaggerEndpoint("/swagger/v1/swagger.json", "nagarik-bank API");
+                x.SwaggerEndpoint("/swagger/v1/swagger.json", "nagrik-bank API");
 
                 if (ctfOptions.CtfChallengeOptions.Swagger)
                 {
@@ -178,7 +178,7 @@ namespace NagarikBank
                     }}
 
                     .topbar-wrapper .link:after {{
-                        content: 'nagarik-bank';
+                        content: 'nagrik-bank';
                         /*flag: {swaggerChallenge.Flag}*/
                         visibility: visible;
                         display: block;

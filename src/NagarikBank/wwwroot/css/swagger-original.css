@@ -3,7 +3,7 @@
 }
 
 .topbar-wrapper .link:after {
-    content: 'nagarik-bank';
+    content: 'nagrik-bank';
     visibility: visible;
     display: block;
     position: absolute;

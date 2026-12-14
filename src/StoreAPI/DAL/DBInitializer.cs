@@ -77,7 +77,7 @@ namespace StoreAPI.DAL
                         "A premium card with higher limits and included travel benefits.",
                         "A widely accepted card for everyday purchases at home and abroad.",
                         "A reloadable card for budgeting, gifts, and online purchases.",
-                        "Make a donation to a community partner through your nagarik-bank account."
+                        "Make a donation to a community partner through your nagrik-bank account."
                     };
 
                     string[] itemNames = new string[]

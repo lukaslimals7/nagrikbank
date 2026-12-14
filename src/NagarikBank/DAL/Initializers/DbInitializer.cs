@@ -219,7 +219,7 @@ namespace NagarikBank.DAL.Initializers
                     TransactionDateTime = DateTime.UtcNow,
                     Reason = "top up",
                     ReceiverId = user,
-                    SenderId = "nagarik-bank"
+                    SenderId = "nagrik-bank"
                 };
 
                 transactions.Add(transactionDBModel);

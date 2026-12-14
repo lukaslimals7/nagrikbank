@@ -18,7 +18,7 @@ namespace NagarikBank.Services
         /// <summary>
         /// for checking if a transaction is an in-app purchase or not
         /// </summary>
-        private const string BANK_WEB_APP = "nagarik-bank";
+        private const string BANK_WEB_APP = "nagrik-bank";
 
         private readonly ITransactionDAO _transactionDao;
         private readonly IUserDAO _userDAO;
@@ -76,7 +76,7 @@ namespace NagarikBank.Services
                             Reference = transactionResp.Reference,
                             SenderName = "unknown",
                             SenderSurname = "user",
-                            ReceiverName = "nagarik-bank",
+                            ReceiverName = "nagrik-bank",
                             ReceiverSurname = "Store"
                         });
                     }
