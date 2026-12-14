@@ -7,13 +7,18 @@
 <div class="container-fluid">
     <div class="container">
 
-        <h2 class="transTableTitle">Transactions</h2>
+        <div class="nk-page-head">
+            <h2>Transactions</h2>
+            <p>Track transfers, uploads, and your account activity.</p>
+        </div>
 
         <p class="transTableButtNew">
             <a class="btn btn-primary" asp-action="Create">New transfer</a>
         </p>
 
+        <div class="nk-table-wrap">
         <table id="transactionsTable" class="table table-hover"></table>
+        </div>
         <br />
         <br />
         <br />
@@ -66,7 +71,10 @@
                         data: 'amount',
                         title: 'Amount',
                         mRender: function (rowData) {
-                            return rowData.toFixed(2) + "€";
+                            return '₹' + Number(rowData).toLocaleString('en-IN', {
+                                minimumFractionDigits: 2,
+                                maximumFractionDigits: 2
+                            });
                         }
                     },
                     {

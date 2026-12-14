@@ -39,7 +39,7 @@
                             @Html.DisplayFor(modelItem => item.Name)
                         </td>
                         <td class="itemPrice">
-                            @Html.DisplayFor(modelItem => item.Price)
+                            @item.Price.ToString("C0", System.Globalization.CultureInfo.GetCultureInfo("en-IN"))
                         </td>
                         <td>
                             @Html.DisplayFor(modelItem => item.Description)
