@@ -7,6 +7,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title>nagrik-bank | A bank built for everyday life</title>
 
+    <script>
+        (function () {
+            var theme = null;
+            try { theme = localStorage.getItem('nk-theme'); } catch (e) {}
+            if (!theme) {
+                theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+            }
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+
     <link href="/css/font-awesome.css" rel="stylesheet" type="text/css">
     <link rel="stylesheet" href="/owl-carousel/assets/owl.carousel.min.css" type="text/css">
     <link rel="stylesheet" href="/css/bootstrap.min.css">
@@ -69,6 +80,10 @@
                 @if (!Context.IsAuthenticated())
                 {
                     <div class="nk-user-area">
+                        <button class="nk-theme-toggle" id="themeToggle" type="button" aria-label="Switch light and dark theme">
+                            <svg class="nk-icon nk-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                            <svg class="nk-icon nk-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        </button>
                         <a href="/auth/login" id="mainLoginButton" class="btn btn-outline-navy my-2 my-sm-0">Login</a>
                         <a href="/auth/register" id="mainSignUpButton" class="btn btn-saffron my-2 my-sm-0">Open an account</a>
                     </div>
@@ -76,6 +91,10 @@
                 else
                 {
                     <div class="nk-user-area">
+                        <button class="nk-theme-toggle" id="themeToggle" type="button" aria-label="Switch light and dark theme">
+                            <svg class="nk-icon nk-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                            <svg class="nk-icon nk-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        </button>
                         <div class="nk-balance">
                             <span class="nk-balance-label">Available balance</span>
                             <span class="nk-balance-amount"><span id="amount">-</span></span>
@@ -172,6 +191,16 @@
                         document.getElementById("mainSignUpButton").classList.add('btn-saffron');
                     }
                 </text>
+            }
+
+            var themeToggle = document.getElementById('themeToggle');
+            if (themeToggle) {
+                themeToggle.addEventListener('click', function () {
+                    var current = document.documentElement.getAttribute('data-theme') || 'light';
+                    var next = current === 'dark' ? 'light' : 'dark';
+                    document.documentElement.setAttribute('data-theme', next);
+                    try { localStorage.setItem('nk-theme', next); } catch (e) {}
+                });
             }
         });
     </script>
