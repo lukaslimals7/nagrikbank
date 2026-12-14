@@ -1,0 +1,37 @@
+#+TITLE: nagarik-bank
+#+AUTHOR: Lukas Lima
+
+* nagarik-bank
+  nagarik-bank is a .NET application written in C# designed to teach
+  about software security for penetration testers and web developers.
+
+  This version includes:
+  - Looks & style changes
+  - More vulnerabilities
+  - Small bug fixes
+
+* Deployment
+  To deploy the application you can use ~docker compose~
+  #+begin_src sh
+docker compose -f docker-compose.yml up -d
+  #+end_src
+
+  When you are done, you can do
+  #+begin_src sh
+docker compose -f docker-compose.yml down
+  #+end_src
+  
+  If you change the source code of the application and you want to
+  rebuild it in order to see the changes, then you can use the ~build~
+  command as follows
+  #+begin_src sh
+docker compose -f docker-compose.yml build
+docker compose -f docker-compose.yml up -d
+  #+end_src
+  
+* Credentials
+  Default credentials for ~admin~ user.  
+  #+begin_example
+Username: admin@nagrikbank.app
+Password: admin
+  #+end_example

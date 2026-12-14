@@ -1,0 +1,29 @@
+# Build artifacts
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Logs and local data (docker-compose mounts ./logs and ./data)
+logs/
+data/
+*.log
+
+# Local environment overrides
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+*.pfx
+*.p12
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Docker local artifacts
+docker-compose.local.yml

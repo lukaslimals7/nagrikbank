@@ -1,0 +1,46 @@
+﻿@model NagarikBank.Models.Store.StoreItem
+
+@{
+    ViewData["Title"] = "Product details";
+}
+
+<div class="container">
+    <h1>Product details</h1>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Id)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Id)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Name)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Name)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Description)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Description)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Price)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Price)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Installments)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Installments)
+        </dd>
+    </dl>
+
+    <div>
+        <a asp-action="Index">Back to Store</a>
+    </div>
+</div>

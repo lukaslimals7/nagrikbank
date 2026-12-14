@@ -1,0 +1,22 @@
+﻿using NagarikBank.DAL.DBModels;
+using NagarikBank.Models;
+using NagarikBank.Models.Transaction;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace NagarikBank.Interfaces
+{
+    public interface ITransactionBL
+    {
+        string GetIndexViewName();
+
+        TransactionDBModel Details(int? id);
+
+        bool Create(TransactionDBModel transactionTable);
+
+        DataTableResp<TransactionResp> GetTransactions(string userName, string search, int start, int lenght);
+        List<TransactionsByDayResp> GetTransactionsByDay(string userName);
+    }
+}

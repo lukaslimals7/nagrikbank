@@ -1,0 +1,54 @@
+﻿@{
+    ViewData["Title"] = "Account settings";
+}
+<div class="container-fluid">
+    <div class="container">
+        <h2 class="transTableTitle">Account settings</h2>
+        <br/>
+        <br/>
+
+          <table id="exampleTable" class="table table-hover">
+            <tbody>
+              
+              <!-- update password -->
+              <form id="passwordForm" method="post" action="/api/User/ProfilePasswordUpdate">        
+                <tr><td>Old Password:</td><td><input type="password" name="oldPassword"></td></tr>
+                <tr><td>New Password:</td><td><input type="password" name="newPassword"></td></tr>
+                <tr><td></td><td><input type="submit" class="btn btn-primary" value="Update password"></td></tr>
+              </form>
+
+            </tbody>
+          </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script type="text/javascript">
+    const form = document.getElementById("passwordForm");
+
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const oldPassword = form.elements["oldPassword"].value;
+        const newPassword = form.elements["newPassword"].value;
+
+        if (!oldPassword || !newPassword) {
+            alert("Please fill out both fields.");
+            return;
+        }
+
+        fetch(form.action, {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams({ oldPassword: oldPassword, newPassword: newPassword })
+        }).then(response => {
+            if (!response.ok) { throw new Error("Update failed"); }
+            return response.json();
+        }).then(data => {
+            alert("Password updated!");
+        }).catch(error => {
+            alert(error.message);
+        });
+    });
+   </script>
+}
