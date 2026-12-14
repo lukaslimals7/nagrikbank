@@ -68,7 +68,10 @@
                         data: 'amount',
                         title: 'Amount',
                         mRender: function (rowData) {
-                            return rowData.toFixed(2) + "€";
+                            return '₹' + Number(rowData).toLocaleString('en-IN', {
+                                minimumFractionDigits: 2,
+                                maximumFractionDigits: 2
+                            });
                         }
                     },
                     {
