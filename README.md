@@ -4,8 +4,8 @@ An intentionally vulnerable ASP.NET Core banking app, built as a lab target for
 penetration testing, secure code review, and CTF practice. If you are looking for
 a safe way to learn how real banking flaws look, this is it.
 
-This is a fork/continuation of the public Nagarik Bank CTF target (Gytis Barzdukas),
-with local modifications by Lukas Lima.
+This is a fork/continuation of the public Nagarik Bank CTF target, with local
+modifications by Lukas Lima.
 
 > **WARNING: this application is vulnerable by design.** It ships with SQL injection,
 > broken access control, insecure cookies, path traversal, XSS, insecure deserialization-style
