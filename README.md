@@ -57,6 +57,50 @@ admin@nagrikbank.app / admin
 Seeded customer password is `test1`. Change or remove these before using the app anywhere
 other than a throwaway local environment.
 
+## Troubleshooting: database and Docker errors
+
+Sometimes the web lab, the SQL container, or Docker itself throws an error, often with a
+database-related message. That is usually a stale or corrupted database volume from an
+earlier run, not a bug in the application.
+
+### Quick fix: reset the database and rebuild
+
+1. Stop the stack:
+
+   ```sh
+   docker compose -f docker-compose.yml down
+   ```
+
+2. Delete the local database folder. The compose file mounts it at `./data` for the
+   MSSQL container:
+
+   ```sh
+   rm -rf data
+   ```
+
+3. Rebuild and start:
+
+   ```sh
+   docker compose -f docker-compose.yml up -d --build
+   ```
+
+   The database is recreated and the seed runs again on startup. If you also want clean
+   logs, remove `logs/` the same way.
+
+### Full reset
+
+The steps above are the full reset. `docker compose -f docker-compose.yml down -v` also
+removes named volumes, but `./data` is a bind mount, so deleting that folder is what
+actually resets the database.
+
+Wiping `./data` removes the seeded accounts and balances, so sign in again with the
+default credentials (`admin@nagrikbank.app` / `admin`, customer password `test1`). If you
+changed them, update the seed settings first.
+
+If the error survives a reset, check that the `mssql` container is healthy with
+`docker compose ps` and that port 1433 is not already in use by another SQL instance.
+If you run a MySQL-based variant instead, delete its own data directory in the same way.
+
 ## What you can practise
 
 The app ships with a CTF mode that tags challenges (disabled by default in
@@ -83,6 +127,12 @@ docker-compose.yml       app + store API + MSSQL
 src/NagarikBank/         main web app (MVC, API, auth, DAL, CTF helpers)
 src/StoreAPI/            standalone store service
 ```
+
+## Documentation
+
+- [Technical build and vulnerability guide](docs/TECHNICAL_GUIDE.md) — architecture, every
+  planted flaw, exploit paths, CTF instrumentation, configuration matrix, and fixes.
+- [AGENTS.md](AGENTS.md) — reusable playbook for building and extending vulnerable labs.
 
 ## Notes
 
