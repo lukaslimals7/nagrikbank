@@ -130,9 +130,8 @@ src/StoreAPI/            standalone store service
 
 ## Documentation
 
-- [Technical build and vulnerability guide](docs/TECHNICAL_GUIDE.md) — architecture, every
-  planted flaw, exploit paths, CTF instrumentation, configuration matrix, and fixes.
-- [AGENTS.md](AGENTS.md) — reusable playbook for building and extending vulnerable labs.
+Internal build and vulnerability notes are kept outside this public repository. The
+original org-mode notes are in `README.org`.
 
 ## Notes
 

@@ -27,3 +27,7 @@ desktop.ini
 
 # Docker local artifacts
 docker-compose.local.yml
+
+# Internal notes, not part of the public repo
+AGENTS.md
+docs/TECHNICAL_GUIDE.md
