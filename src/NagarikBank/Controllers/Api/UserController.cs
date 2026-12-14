@@ -25,12 +25,42 @@ namespace NagarikBank.Controllers.Api
 
         [HttpGet]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        [Produces("image/jpg")]
+        [Produces("image/jpg", "image/png", "image/svg+xml")]
         public IActionResult ProfileImage([FromQuery] string user)
         {
             byte[] file = _userBL.GetProfileImage(user);
 
-            return File(file, "image/jpg");
+            return File(file, GetImageContentType(file));
+        }
+
+        private static string GetImageContentType(byte[] file)
+        {
+            if (file == null || file.Length < 4)
+            {
+                return "application/octet-stream";
+            }
+
+            if (file[0] == 0x89 && file[1] == 0x50 && file[2] == 0x4E && file[3] == 0x47)
+            {
+                return "image/png";
+            }
+
+            if (file[0] == 0xFF && file[1] == 0xD8)
+            {
+                return "image/jpeg";
+            }
+
+            if (file[0] == 0x47 && file[1] == 0x49 && file[2] == 0x46)
+            {
+                return "image/gif";
+            }
+
+            if (file[0] == 0x3C)
+            {
+                return "image/svg+xml";
+            }
+
+            return "application/octet-stream";
         }
 
         [HttpPost]

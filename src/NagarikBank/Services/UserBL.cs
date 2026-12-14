@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Net.Http;
+using System.Text;
 
 namespace NagarikBank.Services
 {
@@ -94,26 +95,49 @@ namespace NagarikBank.Services
             }
             else
             {
-                try
-                {
-                    if (userName.Contains("@"))
-                    {
-                        string[] listFiles = System.IO.Directory.GetFiles(path);
-                        data = System.IO.File.ReadAllBytes(listFiles[^1]);
-                    }
-                    else
-                    {
-                        data = System.IO.File.ReadAllBytes(userPath);
-                    }
-                }
-                catch (Exception ex)
-                {
-                    _logger.Error(ex, "Failed to get user image");
-                    return Array.Empty<byte>();
-                }
+                data = CreateDefaultAvatar(userName);
             }
 
             return data;
+        }
+
+        private static byte[] CreateDefaultAvatar(string userName)
+        {
+            string raw = string.IsNullOrEmpty(userName) ? "user" : userName;
+            string prefix = raw.Contains("@") ? raw.Substring(0, raw.IndexOf('@')) : raw;
+            prefix = new string(prefix.Where(char.IsLetterOrDigit).ToArray());
+
+            if (prefix.Length == 0)
+            {
+                prefix = "U";
+            }
+
+            string[] parts = prefix.Split(new[] { '.', '_', '-', ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            string initials;
+
+            if (parts.Length >= 2)
+            {
+                initials = char.ToUpperInvariant(parts[0][0]).ToString() + char.ToUpperInvariant(parts[1][0]);
+            }
+            else
+            {
+                initials = char.ToUpperInvariant(prefix[0]).ToString();
+                if (prefix.Length > 1)
+                {
+                    initials += char.ToUpperInvariant(prefix[1]);
+                }
+            }
+
+            string svg =
+                "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"256\" height=\"256\" viewBox=\"0 0 256 256\">" +
+                "<defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">" +
+                "<stop offset=\"0\" stop-color=\"#13315c\"/><stop offset=\"1\" stop-color=\"#1b4d8f\"/>" +
+                "</linearGradient></defs>" +
+                "<rect width=\"256\" height=\"256\" rx=\"48\" fill=\"url(#g)\"/>" +
+                "<text x=\"128\" y=\"128\" font-family=\"Segoe UI, Arial, sans-serif\" font-size=\"92\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\" dominant-baseline=\"central\">" +
+                initials + "</text></svg>";
+
+            return Encoding.UTF8.GetBytes(svg);
         }
 
         // NOTE (leo): if oldPassword is not provided, the
