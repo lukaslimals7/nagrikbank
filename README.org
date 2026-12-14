@@ -1,8 +1,8 @@
-#+TITLE: nagarik-bank
+#+TITLE: nagrik-bank
 #+AUTHOR: Lukas Lima
 
-* nagarik-bank
-  nagarik-bank is a .NET application written in C# designed to teach
+* nagrik-bank
+  nagrik-bank is a .NET application written in C# designed to teach
   about software security for penetration testers and web developers.
 
   This version includes:
